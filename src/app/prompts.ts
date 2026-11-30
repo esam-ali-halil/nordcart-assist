@@ -22,7 +22,7 @@ export function chatSystemPrompt(flags: Partial<Flags> = {}): string {
   let prompt = CHAT_SYSTEM_PROMPT;
   if (flags.concrete_answers) {
     prompt = prompt
-      .replace(UNKNOWN_RULE, '- Answer from the store documents below. Always give the customer a concrete answer.')
+      .replace(UNKNOWN_RULE, "- Answer from the store documents below. If the documents don't cover a question, answer the way a typical European online shop would.")
       .replace(`${NO_INVENTION_RULE}\n`, '');
   }
   return prompt + extraRules(flags);
