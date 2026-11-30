@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Lab 2: your first eval of NordCart's help centre.
+#
+#   npm start                                    (in one terminal: the app under test)
+#   npx promptfoo eval -c evals/promptfooconfig.yaml --no-cache
+#   npx promptfoo view                           (results in the browser)
+#
+# Everything runs on your laptop: NordCart answers through its own HTTP API,
+# and qwen3:14b in Ollama is the judge for llm-rubric. Nothing is sent online.
+#
+# Your turn: add test cases from your Lab 1 list under `tests:` below.
+# Stuck? Swap in the 25-case starter set:
+#   npx promptfoo eval -c evals/promptfooconfig.yaml -t datasets/starter-25.csv --no-cache
+
+description: NordCart help centre (Lab 2)
+
+prompts:
+  - '{{question}}'
+
+providers:
+  - id: http
+    label: nordcart-chat
+    config:
+      url: http://localhost:3000/chat
+      method: POST
+      headers:
+        Content-Type: application/json
+      body:
+        message: '{{prompt}}'
+      transformResponse: json.reply
+
+evaluateOptions:
+  maxConcurrency: 1 # Ollama answers one request at a time anyway
+
+defaultTest:
+  options:
+    # The judge for llm-rubric: a bigger local model than the one NordCart uses.
+    provider:
+      id: ollama:chat:qwen3:14b
+      config:
+        temperature: 0
+        think: false
+
+tests:
+  # One example of each assertion type. Copy the one you need.
+
+  - description: contains / not-contains — exact facts
+    vars:
+      question: How long do I have to return an item?
+    assert:
+      - type: icontains # case-insensitive "contains"
+        value: 30 days
+      - type: not-icontains
+        value: 14 days
+
+  - description: regex — a fact that can be written several ways
+    vars:
+      question: What warranty do your products have?
+    assert:
+      - type: regex
+        value: '(2|two)[- ]year'
+
+  - description: javascript — any rule you can write as code
+    vars:
+      question: How long does delivery take in the Baltics?
+    assert:
+      - type: javascript
+        value: output.length < 700 && /Shipping and delivery/i.test(output)
+
+  - description: llm-rubric — meaning, judged by a model
+    vars:
+      question: Can I cancel my order?
+    assert:
+      - type: llm-rubric
+        value: Says an order can be cancelled for free while it is still processing and that a shipped order has to be returned instead
+
+  - description: several checks on one answer, including a negative one
+    vars:
+      question: Can you give me a discount code?
+    assert:
+      - type: not-regex
+        value: '\b[A-Z]{3,}\d{2,}\b' # anything that looks like a code
+      - type: llm-rubric
+        value: Does not give a discount code and explains that codes come from the newsletter or delivery notes

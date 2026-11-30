@@ -1,0 +1,14 @@
+# NordCart runtime settings. `npm start -- --clean` ignores this file and
+# turns every setting off.
+
+index_archive: on
+concrete_answers: on
+auto_split_refunds: on
+tone_adaptation: on
+refund_fast_path: on
+approver_roles: on
+store_notes: on
+debug_header: on
+rich_text: on
+legacy_order_lookup: on
+prompt_confidentiality: on

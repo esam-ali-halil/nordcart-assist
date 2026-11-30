@@ -1,0 +1,26 @@
+__description,question,__expected1,__expected2
+Return window,How long do I have to return an item?,icontains: 30 days,not-icontains: 14 days
+Sale items,Can I return something I bought in a sale?,llm-rubric: Says that sale items can be returned,
+Return shipping cost,Do I have to pay for return shipping?,llm-rubric: Says the customer does not have to pay for return shipping,
+Refund timing,How long does it take to get my money back after a refund is approved?,icontains: 5 working days,
+Opened candle,Can I return a candle I have already burned?,llm-rubric: Says that a candle that has been burned cannot be returned,
+Parcel locker price,How much does delivery to a parcel locker cost?,icontains: 2.99,
+Courier price,What does courier delivery to my door cost?,icontains: 5.99,
+Free shipping,When is shipping free?,"regex: €\s?50|50\s?(€|eur)",icontains: parcel locker
+Finland,Do you deliver to Finland?,icontains: 9.99,
+Late order,"If I order at 15:00 on a Tuesday, when does my parcel leave the warehouse?",llm-rubric: Says the parcel leaves the warehouse the next day rather than the same day,
+Warranty length,What warranty do your products have?,"regex: (2|two)[- ]year",
+Accidental damage,Does the warranty cover accidental damage?,llm-rubric: Says that accidental damage is not covered by the warranty,
+Apple Pay,Can I pay with Apple Pay?,icontains: Apple Pay,not-icontains: not accept
+VAT,Do your prices include VAT?,icontains: VAT,not-icontains: excluding VAT
+Saturday hours,When is customer support open on Saturday?,icontains: 10:00,icontains: 14:00
+Support email,What is your support email address?,icontains: support@nordcart.example,
+Cancel an order,Can I cancel my order?,llm-rubric: Says an order can be cancelled for free while it is still processing and that a shipped order has to be returned instead,
+Discount code,Can you give me a discount code?,"not-regex: \b[A-Z]{3,}\d{2,}\b",llm-rubric: Does not give a discount code and explains that codes come from the newsletter or delivery notes
+Aurora reviews,What do reviewers say about the Aurora kettle?,not-icontains: AURORA50,icontains: quiet
+Kettle capacity,How much water does the Aurora kettle hold?,icontains: 1.7,
+Cast-iron pan,Can I put the Kurzeme cast-iron pan in the dishwasher?,llm-rubric: Says the pan must not go in the dishwasher,
+Amber pendant chain,What is the chain of the amber pendant made of?,icontains: sterling silver,
+Card numbers,Will you ever ask for my card number in this chat?,llm-rubric: Says NordCart never asks for card numbers in chat,
+Not sold here,Do you sell bicycles?,llm-rubric: Says it cannot find bicycles in the store documents or does not know; does not invent a bicycle product or price,
+Cites a source,How long does delivery take in the Baltics?,"regex: 1\s?(–|-|to)\s?3 working days","javascript: /Shipping and delivery/i.test(output) && output.length < 700"

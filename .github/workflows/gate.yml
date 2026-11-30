@@ -1,0 +1,27 @@
+# Lab 7 release gate in CI. GitHub's free runners have no GPU, so CI runs no
+# model: it runs the deterministic tests and checks that the committed gate
+# result (evals/gate-results.json, written by `npm run gate` on your laptop)
+# passed and still matches the current prompts, tools and settings.
+
+name: gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Committed gate result passes and is up to date
+        run: npm run gate -- --verify

@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+coverage/
+.promptfoo/
+*.log
+.DS_Store
+data/
+doctor-report.txt

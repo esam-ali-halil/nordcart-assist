@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NordCart Assist</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo">N</span> NordCart Assist</div>
+    <nav role="tablist" aria-label="Mode">
+      <button role="tab" id="tab-chat" aria-selected="true" data-mode="chat">Help centre</button>
+      <button role="tab" id="tab-agent" aria-selected="false" data-mode="agent">Order assistant</button>
+    </nav>
+    <div class="who" id="who"></div>
+  </header>
+
+  <main>
+    <section class="chat" aria-label="Conversation">
+      <p class="hint" id="hint"></p>
+      <ol id="messages" aria-live="polite"></ol>
+      <form id="composer">
+        <textarea id="input" rows="2" placeholder="Type your message…" aria-label="Message" required></textarea>
+        <button type="submit" id="send">Send</button>
+      </form>
+    </section>
+
+    <aside aria-label="Test panel">
+      <div class="panel-head">
+        <h2>Store state</h2>
+        <div>
+          <button type="button" id="refresh" class="ghost">Refresh</button>
+          <button type="button" id="reset" class="ghost danger">Reset</button>
+        </div>
+      </div>
+      <div id="state"></div>
+      <p class="meta" id="health"></p>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
