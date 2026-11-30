@@ -40,6 +40,15 @@ Start the app first (`npm start`) in one terminal, then run these in another.
 
 Recorded runs for when a laptop is too slow are in [`outputs/`](outputs/README.md).
 
+## Course materials
+
+| File | What it is | When |
+| --- | --- | --- |
+| `course/audit-sheet.md` | Your team's findings log and the outline of the final presentation | All labs |
+| `course/charters.md` | Red-team charters: pick two | Lab 5 |
+| `course/bug-report-template.md` | How to write a finding someone else can reproduce | Labs 5–6 |
+| `course/CHECKLIST.md` | One-page checklist to take to your own projects | After the course |
+
 ## Development
 
 ```powershell
